@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>tudo que precisa para entender minha nega</title>
+<meta name="description" content="Um guia carinhoso e completo de Ginecologia e Obstetrícia para entender o dia a dia de quem faz residência na área." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Hanken+Grotesque:wght@300..800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --cream:#FFF6F0;
+  --cream-2:#FFEDE3;
+  --ink:#2A1430;
+  --ink-soft:#5A4459;
+  --rose:#FF4D79;
+  --magenta:#B5179E;
+  --violet:#7B2FF7;
+  --plum:#3A0A4D;
+  --plum-2:#220636;
+  --teal:#10B5A4;
+  --amber:#FFB13E;
+  --line:rgba(42,20,48,.12);
+  --grad-hero:linear-gradient(125deg,#FF4D79 0%,#B5179E 45%,#7B2FF7 100%);
+  --grad-warm:linear-gradient(120deg,#FF6B5C,#FF4D79,#FFB13E);
+  --grad-cool:linear-gradient(120deg,#10B5A4,#7B2FF7);
+  --grad-cycle:linear-gradient(120deg,#FF4D79,#FFB13E,#10B5A4,#7B2FF7);
+  --shadow:0 18px 50px -20px rgba(58,10,77,.45);
+  --maxw:1180px;
+  --read:68ch;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--cream);
+  color:var(--ink);
+  font-family:"Hanken Grotesque",system-ui,sans-serif;
+  font-size:clamp(16px,1.05vw,18px);
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+h1,h2,h3,h4{font-family:"Fraunces",Georgia,serif;line-height:1.04;margin:0;font-weight:600}
+p{margin:0 0 1.1em}
+strong{font-weight:700;color:var(--ink)}
+em{font-style:italic}
+a{color:var(--magenta);text-underline-offset:3px}
+::selection{background:var(--rose);color:#fff}
+
+/* ---------- progress + chapter rail ---------- */
+.progress{position:fixed;top:0;left:0;height:5px;width:0;z-index:90;
+  background:var(--grad-cycle);background-size:300% 100%;animation:flow 9s linear infinite}
+@keyframes flow{to{background-position:300% 0}}
+.rail{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:80;display:flex;flex-direction:column;gap:11px}
+.rail a{width:11px;height:11px;border-radius:50%;background:rgba(42,20,48,.18);border:none;cursor:pointer;
+  transition:transform .25s,background .25s;position:relative}
+.rail a:hover{transform:scale(1.35);background:var(--rose)}
+.rail a.active{background:var(--magenta);transform:scale(1.4)}
+.rail a span{position:absolute;right:20px;top:50%;transform:translateY(-50%);
+  font-family:"Space Mono",monospace;font-size:11px;white-space:nowrap;background:var(--ink);color:var(--cream);
+  padding:3px 8px;border-radius:6px;opacity:0;pointer-events:none;transition:opacity .2s}
+.rail a:hover span{opacity:1}
+@media(max-width:860px){.rail{display:none}}
+
+/* ---------- layout shells ---------- */
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 clamp(20px,5vw,56px)}
+section{position:relative}
+.chapter{padding:clamp(70px,9vw,130px) 0}
+.eyebrow{font-family:"Space Mono",monospace;font-size:13px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--magenta);display:inline-flex;align-items:center;gap:10px;margin-bottom:18px}
+.eyebrow::before{content:"";width:30px;height:2px;background:var(--magenta);display:inline-block}
+.chapter--dark .eyebrow{color:var(--amber)}
+.chapter--dark .eyebrow::before{background:var(--amber)}
+h2.big{font-size:clamp(2.1rem,6vw,4rem);letter-spacing:-.02em;margin-bottom:.5em;max-width:16ch}
+.lead{font-size:clamp(1.1rem,2vw,1.4rem);color:var(--ink-soft);max-width:var(--read);line-height:1.55}
+.body-col{max-width:var(--read)}
+.body-col p{color:#43303f}
+.grad-text{background:var(--grad-hero);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ---------- reveal animation ---------- */
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}
+.reveal.d4{transition-delay:.32s}.reveal.d5{transition-delay:.4s}
+
+/* ---------- HERO ---------- */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;
+  padding:90px 0 40px}
+.hero__bg{position:absolute;inset:0;z-index:0;background:
+  radial-gradient(60% 50% at 18% 20%,rgba(255,77,121,.30),transparent 60%),
+  radial-gradient(55% 55% at 85% 28%,rgba(123,47,247,.26),transparent 60%),
+  radial-gradient(60% 60% at 70% 90%,rgba(16,181,164,.22),transparent 60%),
+  radial-gradient(50% 50% at 30% 88%,rgba(255,177,62,.20),transparent 60%)}
+.blob{position:absolute;border-radius:50%;filter:blur(6px);opacity:.5;z-index:0;mix-blend-mode:multiply;
+  animation:float 16s ease-in-out infinite}
+.blob.b1{width:340px;height:340px;left:-60px;top:8%;background:radial-gradient(circle,#FF4D79,transparent 70%)}
+.blob.b2{width:420px;height:420px;right:-80px;top:18%;background:radial-gradient(circle,#7B2FF7,transparent 70%);animation-delay:-5s}
+.blob.b3{width:300px;height:300px;left:40%;bottom:-60px;background:radial-gradient(circle,#10B5A4,transparent 70%);animation-delay:-9s}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(28px,-26px) scale(1.06)}66%{transform:translate(-22px,18px) scale(.96)}}
+.hero .wrap{position:relative;z-index:2}
+.hero__tag{font-family:"Space Mono",monospace;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:26px}
+.hero h1{font-size:clamp(2.7rem,9vw,6.6rem);letter-spacing:-.03em;font-weight:600;max-width:15ch}
+.hero h1 .pop{font-style:italic;font-weight:500;background:var(--grad-warm);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero__sub{margin-top:30px;font-size:clamp(1.1rem,2.2vw,1.5rem);max-width:60ch;color:var(--ink-soft)}
+.hero__meta{margin-top:42px;display:flex;flex-wrap:wrap;gap:14px}
+.pill{font-family:"Space Mono",monospace;font-size:12.5px;letter-spacing:.04em;padding:9px 15px;border-radius:999px;
+  border:1.5px solid var(--line);background:rgba(255,255,255,.55);backdrop-filter:blur(4px)}
+.scrollcue{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);z-index:3;display:flex;flex-direction:column;
+  align-items:center;gap:8px;font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft)}
+.scrollcue .mouse{width:24px;height:38px;border:2px solid var(--ink-soft);border-radius:14px;position:relative}
+.scrollcue .mouse::after{content:"";position:absolute;left:50%;top:7px;width:4px;height:8px;border-radius:3px;background:var(--magenta);
+  transform:translateX(-50%);animation:wheel 1.5s ease-in-out infinite}
+@keyframes wheel{0%{opacity:0;transform:translate(-50%,0)}40%{opacity:1}100%{opacity:0;transform:translate(-50%,12px)}}
+
+/* ---------- heartbeat divider (signature) ---------- */
+.beat{padding:0;background:var(--ink);overflow:hidden}
+.beat svg{display:block;width:100%;height:110px}
+.beat .ecg{fill:none;stroke:url(#beatgrad);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;
+  filter:drop-shadow(0 0 6px rgba(255,77,121,.6))}
+.beat__label{text-align:center;color:var(--cream);font-family:"Space Mono",monospace;font-size:12px;letter-spacing:.2em;
+  text-transform:uppercase;padding:14px 0 4px;opacity:.8}
+.beat .pulse-dot{fill:#fff;filter:drop-shadow(0 0 8px #FF4D79)}
+
+/* ---------- cards / bento ---------- */
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:920px){.g3,.g4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.card{background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:26px;position:relative;overflow:hidden;
+  transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:transparent}
+.card::before{content:"";position:absolute;left:0;top:0;height:5px;width:100%;background:var(--grad-warm);opacity:.9}
+.card.cool::before{background:var(--grad-cool)}
+.card.amber::before{background:linear-gradient(120deg,#FFB13E,#FF6B5C)}
+.card h3{font-size:1.35rem;margin-bottom:.45em;letter-spacing:-.01em}
+.card p{font-size:.97rem;color:#4b3645;margin-bottom:.6em}
+.card .tag{font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.08em;color:var(--magenta);text-transform:uppercase}
+.card .icon{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:16px;
+  background:linear-gradient(135deg,rgba(255,77,121,.16),rgba(123,47,247,.16))}
+.card .icon svg{width:24px;height:24px;stroke:var(--magenta);fill:none;stroke-width:1.7}
+
+/* ---------- term highlight ---------- */
+.term{font-weight:700;color:var(--magenta);border-bottom:2px dotted rgba(181,23,158,.4);cursor:help}
+.chapter--dark .term{color:var(--amber);border-color:rgba(255,177,62,.5)}
+
+/* ---------- dark chapters ---------- */
+.chapter--dark{background:radial-gradient(120% 90% at 80% 0%,#3A0A4D,#220636 60%,#16041F);color:var(--cream)}
+.chapter--dark h2.big{color:#fff}
+.chapter--dark strong,.love strong,footer strong{color:#fff}
+.chapter--dark .lead{color:rgba(255,246,240,.78)}
+.chapter--dark .body-col p{color:rgba(255,246,240,.82)}
+.chapter--dark .card{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.12);backdrop-filter:blur(6px)}
+.chapter--dark .card p{color:rgba(255,246,240,.78)}
+.chapter--dark .card h3{color:#fff}
+.chapter--dark .pill{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.18);color:var(--cream)}
+
+/* ---------- siglas glossary ---------- */
+.siglas{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.sigla{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;transition:transform .3s,border-color .3s,box-shadow .3s}
+.sigla:hover{transform:translateY(-4px);border-color:var(--rose);box-shadow:var(--shadow)}
+.sigla b{font-family:"Space Mono",monospace;font-size:1.05rem;color:var(--magenta);display:block;letter-spacing:.02em}
+.sigla span{font-size:.9rem;color:#4b3645;display:block;margin-top:4px}
+
+/* ---------- anatomy + cycle figures ---------- */
+.figure{background:#fff;border:1.5px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,34px);box-shadow:var(--shadow)}
+.figure svg{width:100%;height:auto;display:block;overflow:visible}
+.figcaption{font-family:"Space Mono",monospace;font-size:12px;letter-spacing:.05em;color:var(--ink-soft);margin-top:14px;text-align:center}
+.draw-path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.2s ease}
+.fig-on .draw-path{stroke-dashoffset:0}
+.legend{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin-top:18px}
+.legend span{display:inline-flex;align-items:center;gap:8px;font-family:"Space Mono",monospace;font-size:12.5px}
+.legend i{width:22px;height:5px;border-radius:3px;display:inline-block}
+
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,4vw,56px);align-items:center}
+@media(max-width:880px){.split{grid-template-columns:1fr}}
+
+/* ---------- timeline ---------- */
+.tl{position:relative;margin-top:30px;padding-left:30px}
+.tl::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:3px;border-radius:3px;background:var(--grad-cycle)}
+.tl .step{position:relative;margin-bottom:26px}
+.tl .step::before{content:"";position:absolute;left:-30px;top:5px;width:17px;height:17px;border-radius:50%;
+  background:#fff;border:3px solid var(--rose)}
+.tl .step h4{font-family:"Hanken Grotesque",sans-serif;font-weight:800;font-size:1.05rem;margin-bottom:3px}
+.tl .step .when{font-family:"Space Mono",monospace;font-size:12px;color:var(--magenta);text-transform:uppercase;letter-spacing:.06em}
+.chapter--dark .tl .step::before{background:var(--plum-2);border-color:var(--amber)}
+.chapter--dark .tl .step .when{color:var(--amber)}
+
+/* ---------- stats ---------- */
+.statline{display:flex;flex-wrap:wrap;gap:clamp(20px,5vw,60px);margin-top:36px}
+.stat b{font-family:"Fraunces",serif;font-size:clamp(2.2rem,5vw,3.4rem);display:block;line-height:1;
+  background:var(--grad-warm);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{font-family:"Space Mono",monospace;font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft)}
+.chapter--dark .stat span{color:rgba(255,246,240,.7)}
+
+/* ---------- callout ---------- */
+.callout{border-left:4px solid var(--teal);background:rgba(16,181,164,.08);border-radius:0 16px 16px 0;padding:20px 24px;margin:26px 0}
+.callout .k{font-family:"Space Mono",monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);display:block;margin-bottom:6px}
+.chapter--dark .callout{background:rgba(16,181,164,.12)}
+
+/* ---------- closing ---------- */
+.love{background:var(--grad-hero);color:#fff;text-align:center;padding:clamp(80px,12vw,150px) 0}
+.love h2{font-size:clamp(2.2rem,7vw,4.6rem);max-width:18ch;margin:0 auto .4em;color:#fff}
+.love p{max-width:60ch;margin:0 auto 1.1em;color:rgba(255,255,255,.92);font-size:1.15rem}
+.love .heart{font-size:2rem;animation:thump 1.1s ease-in-out infinite}
+@keyframes thump{0%,100%{transform:scale(1)}15%{transform:scale(1.25)}30%{transform:scale(1)}45%{transform:scale(1.18)}}
+
+/* ---------- footer ---------- */
+footer{background:var(--ink);color:rgba(255,246,240,.72);padding:54px 0 40px;font-size:.92rem}
+footer a{color:var(--amber)}
+footer h4{color:#fff;font-size:1.2rem;margin-bottom:14px}
+.src{font-size:.82rem;line-height:1.6;color:rgba(255,246,240,.6)}
+.src li{margin-bottom:7px}
+
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+  .draw-path{stroke-dashoffset:0!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<nav class="rail" id="rail" aria-label="Capítulos"></nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="inicio" data-rail="início">
+  <div class="hero__bg"></div>
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="wrap">
+    <div class="hero__tag">Guia de Ginecologia &amp; Obstetrícia · feito por amor</div>
+    <h1>tudo que precisa para entender <span class="pop">minha nega</span></h1>
+    <p class="hero__sub">Ela vive de plantão, fala numa sopa de siglas e chega em casa contando do parto das 4 da manhã. Esta página traduz o mundo dela — do básico ao intermediário — pra você entender, conversar e admirar de perto.</p>
+    <div class="hero__meta">
+      <span class="pill">do zero ao "ah, agora entendi"</span>
+      <span class="pill">role pra baixo · sem cliques</span>
+      <span class="pill">fontes oficiais citadas</span>
+    </div>
+  </div>
+  <div class="scrollcue"><div class="mouse"></div><span>role</span></div>
+</header>
+
+<!-- heartbeat divider -->
+<div class="beat" aria-hidden="true">
+  <div class="beat__label">batimento cardíaco fetal · ~110–160 bpm</div>
+  <svg viewBox="0 0 1200 110" preserveAspectRatio="none">
+    <defs>
+      <linearGradient id="beatgrad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#10B5A4"/><stop offset=".5" stop-color="#FF4D79"/><stop offset="1" stop-color="#FFB13E"/>
+      </linearGradient>
+    </defs>
+    <path class="ecg" d="M0,55 L180,55 L210,55 L225,20 L245,92 L262,40 L280,55 L470,55 L500,55 L515,20 L535,92 L552,40 L570,55 L760,55 L790,55 L805,20 L825,92 L842,40 L860,55 L1050,55 L1080,55 L1095,20 L1115,92 L1132,40 L1150,55 L1200,55"/>
+    <circle class="pulse-dot" r="5" cx="0" cy="55"><animateMotion dur="3.2s" repeatCount="indefinite" rotate="auto"
+      path="M0,55 L180,55 L210,55 L225,20 L245,92 L262,40 L280,55 L470,55 L500,55 L515,20 L535,92 L552,40 L570,55 L760,55 L790,55 L805,20 L825,92 L842,40 L860,55 L1050,55 L1080,55 L1095,20 L1115,92 L1132,40 L1150,55 L1200,55"/></circle>
+  </svg>
+</div>
+
+<!-- ================= 1. A ESPECIALIDADE ================= -->
+<section class="chapter" id="especialidade" data-rail="a profissão">
+  <div class="wrap">
+    <div class="reveal"><span class="eyebrow">Capítulo 01 — o terreno</span></div>
+    <h2 class="big reveal d1">Duas medicinas dentro de <span class="grad-text">uma só jaleco</span></h2>
+    <p class="lead reveal d2">A especialidade dela tem nome composto: <strong>Tocoginecologia</strong>. São duas áreas irmãs que andam juntas a vida inteira da mulher.</p>
+
+    <div class="grid g2" style="margin-top:46px">
+      <div class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="M12 14v7M9 18h6"/></svg></div>
+        <span class="tag">Gineco = "mulher" + "estudo"</span>
+        <h3>Ginecologia</h3>
+        <p>Cuida da saúde do <span class="term">aparelho reprodutor feminino fora da gravidez</span>: ovários, útero, colo do útero, vagina, vulva e mamas. É a parte do consultório — prevenção, hormônios, anticoncepção, infecções, dor pélvica, sangramentos, menopausa e os cânceres da mulher.</p>
+        <p>Pense nela como a <strong>clínica e a cirurgia da saúde íntima</strong> ao longo de toda a vida, da adolescência à terceira idade.</p>
+      </div>
+      <div class="card cool reveal d1">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 1 6 6c0 4-6 12-6 12S6 13 6 9a6 6 0 0 1 6-6z"/><circle cx="12" cy="9" r="2.2"/></svg></div>
+        <span class="tag">Tokos = "parto" (grego)</span>
+        <h3>Obstetrícia</h3>
+        <p>Cuida da <span class="term">gravidez, do parto e do pós-parto (puerpério)</span>. É o pré-natal, o ultrassom, o acompanhamento do bebê dentro da barriga e, no clímax, <strong>colocar uma criança no mundo</strong> com segurança — pela via vaginal ou por cesárea.</p>
+        <p>É a parte adrenalina: <strong>plantão, centro obstétrico e emergências</strong> que acontecem de madrugada.</p>
+      </div>
+    </div>
+
+    <div class="split" style="margin-top:60px">
+      <div class="body-col reveal">
+        <h3 style="font-size:1.7rem;margin-bottom:.5em">O que é "fazer residência"?</h3>
+        <p>Depois dos 6 anos de faculdade de Medicina, quem quer se especializar entra na <span class="term">Residência Médica</span> — um treinamento prático intenso, dentro do hospital, sob supervisão de médicos mais experientes (os <strong>preceptores</strong>). É como uma pós-graturação que se aprende fazendo, no paciente real.</p>
+        <p>Em Ginecologia e Obstetrícia, a residência no Brasil dura <strong>3 anos</strong> e é de <em>acesso direto</em> (não exige outra residência antes). Os anos são chamados de <strong>R1, R2 e R3</strong> — quanto maior o número, mais autonomia e mais responsabilidade.</p>
+        <div class="callout">
+          <span class="k">por que ela vive cansada</span>
+          A rotina mistura <strong>plantões de 12 ou 24 horas</strong>, ambulatório, centro cirúrgico e enfermaria. Parto não tem hora pra acontecer — então madrugada, feriado e fim de semana fazem parte do pacote. O cansaço não é frescura: é estrutural.
+        </div>
+      </div>
+      <div class="reveal d2">
+        <div class="figure">
+          <h4 style="font-size:1.15rem;margin-bottom:6px">Onde ela passa os dias (e as noites)</h4>
+          <div class="tl">
+            <div class="step"><span class="when">consultório</span><h4>Ambulatório</h4><p style="margin:0;color:#4b3645;font-size:.92rem">Consultas marcadas: pré-natal de baixo risco, prevenção, anticoncepção, queixas ginecológicas.</p></div>
+            <div class="step"><span class="when">o palco do parto</span><h4>Centro Obstétrico</h4><p style="margin:0;color:#4b3645;font-size:.92rem">Onde se acompanha o trabalho de parto e se faz o parto normal. Coração da obstetrícia.</p></div>
+            <div class="step"><span class="when">bisturi</span><h4>Centro Cirúrgico</h4><p style="margin:0;color:#4b3645;font-size:.92rem">Cesáreas, retirada de miomas, laqueaduras, cirurgias de ovário e útero.</p></div>
+            <div class="step"><span class="when">internação</span><h4>Enfermaria</h4><p style="margin:0;color:#4b3645;font-size:.92rem">Cuida das pacientes internadas — gestantes de risco, pós-operatório, puérperas.</p></div>
+            <div class="step"><span class="when">porta de entrada</span><h4>Pronto-Socorro</h4><p style="margin:0;color:#4b3645;font-size:.92rem">Emergências: sangramentos, dor, gestantes em trabalho de parto, urgências.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 2. ANATOMIA ================= -->
+<section class="chapter chapter--dark" id="anatomia" data-rail="anatomia">
+  <div class="wrap">
+    <div class="reveal"><span class="eyebrow">Capítulo 02 — o mapa</span></div>
+    <h2 class="big reveal d1">A anatomia, sem vergonha e sem mistério</h2>
+    <p class="lead reveal d2">Antes de qualquer doença ou exame, vale conhecer as peças. Tudo no corpo dela conversa entre si.</p>
+
+    <div class="split" style="margin-top:50px">
+      <div class="reveal">
+        <div class="figure" id="anatomyFig" style="background:rgba(255,255,255,.06)">
+          <svg viewBox="0 0 460 360" role="img" aria-label="Diagrama estilizado do aparelho reprodutor feminino">
+            <!-- útero corpo -->
+            <path class="draw-path" d="M170 90 Q230 40 290 90 L300 200 Q230 270 160 200 Z" fill="rgba(255,77,121,.18)" stroke="#FF4D79" stroke-width="3"/>
+            <!-- colo + vagina -->
+            <path class="draw-path" d="M205 250 Q230 235 255 250 L250 330 Q230 345 210 330 Z" fill="rgba(123,47,247,.18)" stroke="#7B2FF7" stroke-width="3"/>
+            <!-- tuba esquerda -->
+            <path class="draw-path" d="M175 95 Q90 70 70 130" fill="none" stroke="#10B5A4" stroke-width="3"/>
+            <!-- tuba direita -->
+            <path class="draw-path" d="M285 95 Q370 70 390 130" fill="none" stroke="#10B5A4" stroke-width="3"/>
+            <!-- ovário esq -->
+            <ellipse class="draw-path" cx="62" cy="142" rx="22" ry="15" fill="rgba(255,177,62,.25)" stroke="#FFB13E" stroke-width="3"/>
+            <!-- ovário dir -->
+            <ellipse class="draw-path" cx="398" cy="142" rx="22" ry="15" fill="rgba(255,177,62,.25)" stroke="#FFB13E" stroke-width="3"/>
+            <!-- fímbrias -->
+            <path class="draw-path" d="M70 130 l-12 -6 M74 124 l-10 -10 M84 120 l-6 -12" stroke="#10B5A4" stroke-width="2.4"/>
+            <path class="draw-path" d="M390 130 l12 -6 M386 124 l10 -10 M376 120 l6 -12" stroke="#10B5A4" stroke-width="2.4"/>
+            <!-- labels -->
+            <text x="230" y="150" fill="#fff" font-family="Space Mono, monospace" font-size="13" text-anchor="middle">útero</text>
+            <text x="230" y="300" fill="#fff" font-family="Space Mono, monospace" font-size="12" text-anchor="middle">vagina</text>
+            <text x="230" y="244" fill="#fff" font-family="Space Mono, monospace" font-size="10" text-anchor="middle">colo</text>
+            <text x="62" y="180" fill="#FFB13E" font-family="Space Mono, monospace" font-size="11" text-anchor="middle">ovário</text>
+            <text x="398" y="180" fill="#FFB13E" font-family="Space Mono, monospace" font-size="11" text-anchor="middle">ovário</text>
+            <text x="120" y="92" fill="#10B5A4" font-family="Space Mono, monospace" font-size="11" text-anchor="middle">tuba</text>
+            <text x="340" y="92" fill="#10B5A4" font-family="Space Mono, monospace" font-size="11" text-anchor="middle">tuba</text>
+          </svg>
+          <div class="figcaption">desenho esquemático · proporções estilizadas para didática</div>
+        </div>
+      </div>
+      <div class="body-col reveal d2">
+        <p><strong>Ovários</strong> — dois, do tamanho de uma amêndoa. São as <span class="term">fábricas de óvulos e dos hormônios femininos</span> (estrogênio e progesterona). Liberam um óvulo por mês: é a ovulação.</p>
+        <p><strong>Tubas uterinas</strong> (as famosas "trompas") — dois canais que captam o óvulo e o levam ao útero. É geralmente <span class="term">aqui que ocorre a fecundação</span>. Se um embrião emperra na tuba, dá a perigosa gravidez ectópica.</p>
+        <p><strong>Útero</strong> — o órgão muscular oco onde o bebê cresce. Tem duas camadas que importam muito: o <span class="term">endométrio</span> (forro interno que descama na menstruação) e o <span class="term">miométrio</span> (músculo que contrai no parto).</p>
+        <p><strong>Colo do útero (cérvix)</strong> — a "portinha" inferior do útero que se abre para a vagina. É o lugar do <strong>preventivo</strong> e onde o HPV pode causar câncer. No parto, é ele que dilata.</p>
+        <p><strong>Vagina e vulva</strong> — o canal e a parte externa (vulva é tudo que se vê por fora; vagina é o canal interno — gente confunde direto).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- heartbeat divider -->
+<div class="beat" aria-hidden="true">
+  <div class="beat__label">eixo hormonal · hipotálamo → hipófise → ovário</div>
+  <svg viewBox="0 0 1200 110" preserveAspectRatio="none">
+    <path class="ecg" d="M0,55 L150,55 L175,55 L190,22 L210,90 L228,42 L246,55 L520,55 L545,55 L560,22 L580,90 L598,42 L616,55 L880,55 L905,55 L920,22 L940,90 L958,42 L976,55 L1200,55"/>
+  </svg>
+</div>
+
+<!-- ================= 3. CICLO MENSTRUAL ================= -->
+<section class="chapter" id="ciclo" data-rail="ciclo menstrual">
+  <div class="wrap">
+    <div class="reveal"><span class="eyebrow">Capítulo 03 — o relógio interno</span></div>
+    <h2 class="big reveal d1">O ciclo menstrual é uma <span class="grad-text">orquestra de hormônios</span></h2>
+    <p class="lead reveal d2">Quase tudo em ginecologia gira em torno disso. Entender o ciclo é a chave para anticoncepção, fertilidade e metade das doenças.</p>
+
+    <div class="figure reveal d2" id="cycleFig" style="margin-top:46px">
+      <h3 style="font-size:1.5rem;margin-bottom:4px">As 4 ondas de um ciclo de ~28 dias</h3>
+      <p style="color:var(--ink-soft);margin-bottom:18px;font-size:.95rem">Cada curva é um hormônio subindo e descendo. Os picos disparam a ovulação.</p>
+      <svg viewBox="0 0 800 300" role="img" aria-label="Gráfico das curvas hormonais do ciclo menstrual">
+        <!-- axes -->
+        <line x1="50" y1="260" x2="780" y2="260" stroke="rgba(42,20,48,.25)" stroke-width="1.5"/>
+        <line x1="50" y1="20" x2="50" y2="260" stroke="rgba(42,20,48,.25)" stroke-width="1.5"/>
+        <!-- ovulation marker -->
+        <line x1="415" y1="20" x2="415" y2="260" stroke="rgba(255,77,121,.4)" stroke-width="1.5" stroke-dasharray="5 5"/>
+        <text x="415" y="14" fill="#FF4D79" font-family="Space Mono, monospace" font-size="12" text-anchor="middle">ovulação · dia ~14</text>
+        <!-- day labels -->
+        <text x="50" y="282" fill="#5A4459" font-family="Space Mono, monospace" font-size="11" text-anchor="middle">1</text>
+        <text x="232" y="282" fill="#5A4459" font-family="Space Mono, monospace" font-size="11" text-anchor="middle">7</text>
+        <text x="415" y="282" fill="#5A4459" font-family="Space Mono, monospace" font-size="11" text-anchor="middle">14</text>
+        <text x="600" y="282" fill="#5A4459" font-family="Space Mono, monospace" font-size="11" text-anchor="middle">21</text>
+        <text x="775" y="282" fill="#5A4459" font-family="Space Mono, monospace" font-size="11" text-anchor="middle">28</text>
+        <!-- Estrogênio -->
+        <path class="draw-path" d="M50,250 C150,245 260,120 380,70 C400,62 405,180 415,210 C440,150 520,110 600,120 C680,130 740,200 780,250" fill="none" stroke="#FF4D79" stroke-width="3.2"/>
+        <!-- LH (pico) -->
+        <path class="draw-path" d="M50,255 L360,250 C395,248 405,40 415,40 C425,40 435,248 470,252 L780,255" fill="none" stroke="#7B2FF7" stroke-width="3.2"/>
+        <!-- FSH -->
+        <path class="draw-path" d="M50,210 C120,195 200,205 280,225 C360,240 400,150 415,150 C430,150 470,235 560,245 C650,250 720,235 780,205" fill="none" stroke="#10B5A4" stroke-width="3.2"/>
+        <!-- Progesterona -->
+        <path class="draw-path" d="M50,255 L430,253 C500,250 540,120 600,110 C660,100 720,200 780,252" fill="none" stroke="#FFB13E" stroke-width="3.2"/>
+      </svg>
+      <div class="legend">
+        <span><i style="background:#FF4D79"></i>Estrogênio</span>
+        <span><i style="background:#7B2FF7"></i>LH</span>
+        <span><i style="background:#10B5A4"></i>FSH</span>
+        <span><i style="background:#FFB13E"></i>Progesterona</span>
+      </div>
+    </div>
+
+    <div class="grid g3" style="margin-top:46px">
+      <div class="card reveal">
+        <span class="tag">dias 1–13</span>
+        <h3>Fase folicular</h3>
+        <p>O <span class="term">FSH</span> (hormônio folículo-estimulante) faz vários folículos no ovário amadurecerem. Um deles vence a corrida. O folículo produz <span class="term">estrogênio</span>, que vai <strong>engrossando o endométrio</strong> (forrando o útero para uma possível gravidez).</p>
+      </div>
+      <div class="card cool reveal d1">
+        <span class="tag">dia ~14</span>
+        <h3>Ovulação</h3>
+        <p>O estrogênio alto dispara um <span class="term">pico de LH</span> (hormônio luteinizante). Esse pico <strong>rompe o folículo e libera o óvulo</strong>, que é captado pela tuba. É a janela fértil — o óvulo vive cerca de 24h esperando um espermatozoide.</p>
+      </div>
+      <div class="card amber reveal d2">
+        <span class="tag">dias 15–28</span>
+        <h3>Fase lútea</h3>
+        <p>O que sobrou do folículo vira o <span class="term">corpo lúteo</span>, que produz <span class="term">progesterona</span> — o hormônio que <strong>"segura" a gravidez</strong>. Se não houve fecundação, ele murcha, a progesterona despenca e o endométrio descama: vem a <strong>menstruação</strong>, recomeçando o ciclo.</p>
+      </div>
+    </div>
+
+    <div class="callout reveal" style="margin-top:34px">
+      <span class="k">o eixo HHO</span>
+      Esse comando todo vem de cima: o <strong>hipotálamo</strong> (cérebro) libera GnRH, que avisa a <strong>hipófise</strong> a soltar FSH e LH, que comandam o <strong>ovário</strong>. É o <span class="term">eixo Hipotálamo–Hipófise–Ovário (HHO)</span>. Quando você ouvir "o eixo dela está desregulado", é disso que se trata — e é por aí que a pílula age, "desligando" o comando da ovulação.
+    </div>
+  </div>
+</section>
+
+<!-- ================= 4. A CONSULTA E A PREVENÇÃO ================= -->
+<section class="chapter chapter--dark" id="consulta" data-rail="consulta &amp; prevenção">
+  <div class="wrap">
+    <div class="reveal"><span class="eyebrow">Capítulo 04 — o consultório</span></div>
+    <h2 class="big reveal d1">A consulta, o preventivo e a grande mudança de 2025</h2>
+    <p class="lead reveal d2">Boa parte do trabalho dela é prevenção: pegar o problema antes de virar problema.</p>
+
+    <div class="split" style="margin-top:48px">
+      <div class="body-col reveal">
+        <h3 style="font-size:1.6rem;margin-bottom:.4em">Como é uma consulta ginecológica</h3>
+        <p><strong>1. Anamnese</strong> — a conversa. A médica pergunta sobre menstruação, dor, vida sexual, métodos contraceptivos, histórico. <em>("DUM"</em> = data da última menstruação, uma das primeiras perguntas sempre.)</p>
+        <p><strong>2. Exame especular</strong> — usa o <span class="term">espéculo</span> (o "bico de pato") para abrir delicadamente a vagina e ver o colo do útero. É aí que se coleta o material do preventivo.</p>
+        <p><strong>3. Toque bimanual</strong> — com os dedos por dentro e a outra mão na barriga, ela <strong>palpa útero e ovários</strong>, sentindo tamanho, dor e nódulos.</p>
+        <p><strong>4. Exame das mamas</strong> — palpação à procura de nódulos, parte da prevenção do câncer de mama.</p>
+      </div>
+      <div class="reveal d2">
+        <div class="card cool" style="background:rgba(16,181,164,.12)">
+          <span class="tag">novidade quente</span>
+          <h3>Saiu o "Papanicolau"? quase.</h3>
+          <p>Por décadas, a prevenção do câncer de colo foi o <span class="term">Papanicolau</span> (citologia: olhar as células no microscópio). Em 2025, o Brasil mudou o jogo: o exame primário do SUS passou a ser o <span class="term">teste de DNA-HPV</span> — que detecta direto o vírus causador (o HPV), por biologia molecular.</p>
+          <p>É <strong>mais sensível</strong>: se der negativo, dá pra esperar tranquila <strong>5 anos</strong> até o próximo (antes era a cada 3 anos). O Papanicolau vira coadjuvante, usado só para confirmar casos positivos.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid g3 reveal" style="margin-top:46px">
+      <div class="card">
+        <h3 style="font-size:1.2rem">Rastreamento do colo</h3>
+        <p>Teste de DNA-HPV <strong>dos 25 aos 64 anos</strong>, a cada 5 anos quando negativo. Se aparecer o vírus, investiga-se com <span class="term">colposcopia</span> (uma "lupa" do colo) e biópsia.</p>
+      </div>
+      <div class="card">
+        <h3 style="font-size:1.2rem">Vacina do HPV</h3>
+        <p>A prevenção que vem antes: <strong>dose única para meninas e meninos de 9 a 14 anos</strong>. Evita os tipos de HPV que mais causam câncer. É prevenção primária — o sonho de toda médica.</p>
+      </div>
+      <div class="card">
+        <h3 style="font-size:1.2rem">Mamografia</h3>
+        <p>O raio-X da mama para rastrear câncer. No SUS, recomendada de <strong>50 a 69 anos, a cada 2 anos</strong> (sociedades médicas sugerem começar aos 40 — há debate legítimo entre as diretrizes).</p>
+      </div>
+    </div>
+
+    <div class="callout reveal" style="margin-top:32px">
+      <span class="k">por que isso importa</span>
+      O câncer de colo do útero é causado quase 100% pelo <strong>HPV</strong>, um vírus sexualmente transmissível. Ele é <strong>quase totalmente evitável</strong> com vacina + rastreamento. Quando ela comemora um "preventivo normal", é uma vitória de saúde pública de verdade.
+    </div>
+  </div>
+</section>
+
+<!-- ================= 5. CONTRACEPÇÃO ================= -->
+<section class="chapter" id="contracepcao" data-rail="contracepção">
+  <div class="wrap">
+    <div class="reveal"><span class="eyebrow">Capítulo 05 — planejar</span></div>
+    <h2 class="big reveal d1">Anticoncepção: muito além da <span class="grad-text">pílula</span></h2>
+    <p class="lead reveal d2">Existe um cardápio enorme de métodos, e escolher o certo para cada mulher é uma das conversas mais comuns do consultório.</p>
+
+    <div class="grid g3" style="margin-top:46px">
+      <div class="card reveal">
+        <span class="tag">hormonais</span>
+        <h3>Pílula, injeção, implante, anel, adesivo</h3>
+        <p>Liberam hormônios que, no geral, <strong>"desligam" a ovulação</strong> (lembra do eixo HHO?). O <span class="term">implante</span> (bastãozinho no braço) e o <span class="term">DIU hormonal</span> (Mirena) são os "longa duração": coloca e esquece por anos.</p>
+      </div>
+      <div class="card cool reveal d1">
+        <span class="tag">dispositivos (DIU)</span>
+        <h3>DIU de cobre e DIU hormonal</h3>
+        <p>Um pequeno "T" colocado dentro do útero. O <strong>de cobre</strong> não tem hormônio e dura até 10 anos; o <strong>hormonal</strong> ainda diminui o fluxo menstrual. São dos métodos <strong>mais eficazes que existem</strong>.</p>
+      </div>
+      <div class="card amber reveal d2">
+        <span class="tag">barreira</span>
+        <h3>Camisinha e diafragma</h3>
+        <p>Impedem fisicamente o espermatozoide. A <strong>camisinha</strong> é a única que também protege contra ISTs — por isso entra em qualquer conversa, mesmo com outro método associado.</p>
+      </div>
+      <div class="card reveal">
+        <span class="tag">definitivos</span>
+        <h3>Laqueadura e vasectomia</h3>
+        <p>Para quem não quer mais filhos. A <span class="term">laqueadura</span> "fecha" as tubas da mulher; a <strong>vasectomia</strong> é o equivalente, mais simples, no homem.</p>
+      </div>
+      <div class="card cool reveal d1">
+        <span class="tag">emergência</span>
+        <h3>A "pílula do dia seguinte"</h3>
+        <p>Contracepção de <strong>emergência</strong>, para depois de uma relação desprotegida. Quanto antes tomar, melhor. Não é método de rotina nem abortivo — atrasa/impede a ovulação.</p>
+      </div>
+      <div class="card amber reveal d2">
+        <span class="tag">comportamentais</span>
+        <h3>Tabelinha e percepção de fertilidade</h3>
+        <p>Baseiam-se em <strong>evitar a janela fértil</strong>. Funcionam, mas com taxa de falha maior, pois dependem de ciclos regulares e disciplina.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- heartbeat divider -->
+<div class="beat" aria-hidden="true">
+  <div class="beat__label">consultório · as queixas que mais aparecem</div>
+  <svg viewBox="0 0 1200 110" preserveAspectRatio="none">
+    <path class="ecg" d="M0,55 L200,55 L230,55 L245,20 L265,92 L282,40 L300,55 L600,55 L630,55 L645,20 L665,92 L682,40 L700,55 L1000,55 L1030,55 L1045,20 L1065,92 L1082,40 L1100,55 L1200,55"/>
+  </svg>
+</div>
+
+<!-- ================= 6. DOENÇAS GINECOLÓGICAS ================= -->
+<section class="chapter" id="doencas" data-rail="doenças gineco">
+  <div class="wrap">
+    <div class="reveal"><span class="eyebrow">Capítulo 06 — o que dá errado</span></div>
+    <h2 class="big reveal d1">As doenças que ela enxerga todo dia</h2>
+    <p class="lead reveal d2">Você vai ouvir esses nomes em casa. Aqui está cada um, em português de gente.</p>
+
+    <div class="grid g3" style="margin-top:46px">
+      <div class="card reveal"><span class="tag">muito comum</span><h3>Miomas</h3><p>Nódulos <strong>benignos</strong> de músculo na parede do útero (<span class="term">leiomiomas</span>). Podem dar sangramento intenso e dor. Às vezes só observa; às vezes opera.</p></div>
+      <div class="card reveal d1"><span class="tag">dor que ninguém vê</span><h3>Endometriose</h3><p>O endométrio (forro do útero) <strong>cresce fora do lugar</strong>, na pelve. Causa <span class="term">cólicas fortíssimas</span>, dor na relação e até infertilidade. Subdiagnosticada por anos — tema que ela leva a sério.</p></div>
+      <div class="card reveal d2"><span class="tag">hormonal</span><h3>SOP</h3><p><span class="term">Síndrome dos Ovários Policísticos</span>: desregulação que causa ciclos irregulares, acne, pelos e dificuldade para engravidar. Uma das endocrinopatias femininas mais frequentes.</p></div>
+      <div class="card reveal"><span class="tag">susto comum</span><h3>Cistos ovarianos</h3><p>Bolsas de líquido no ovário. A <strong>maioria é funcional e some sozinha</strong>. Só uma parte preocupa. O ultrassom ajuda a diferenciar.</p></div>
+      <div class="card reveal d1"><span class="tag">infecção pélvica</span><h3>DIP</h3><p><span class="term">Doença Inflamatória Pélvica</span>: infecção que sobe da vagina para útero e tubas, geralmente por IST. Se não tratada, pode causar infertilidade. É urgência.</p></div>
+      <div class="card reveal d2"><span class="tag">corrimentos</span><h3>Candidíase, vaginose, tricomoníase</h3><p>As três causas clássicas de <strong>corrimento</strong>. A <span class="term">candidíase</span> (fungo) coça; a <span class="term">vaginose</span> (bactéria) tem odor; a <span class="term">tricomoníase</span> é IST. Cada uma, um tratamento.</p></div>
+      <div class="card reveal"><span class="tag">ISTs</span><h3>Sífilis, gonorreia, clamídia, herpes, HIV</h3><p>Infecções sexualmente transmissíveis. A <strong>sífilis</strong> voltou a crescer e é rastreada no pré-natal porque afeta o bebê (sífilis congênita).</p></div>
+      <div class="card reveal d1"><span class="tag">sangramento</span><h3>SUA</h3><p><span class="term">Sangramento Uterino Anormal</span>: menstruar demais, fora de hora ou após a menopausa. Sempre investiga — pode ser hormonal, mioma ou algo mais sério.</p></div>
+      <div class="card reveal d2"><span class="tag">a virada da vida</span><h3>Climatério e menopausa</h3><p><span class="term">Menopausa</span> é a última menstruação; <span class="term">climatério</span> é a transição em volta dela. Vêm os calores, alterações de humor e de sono. A <strong>terapia hormonal</strong> pode ajudar casos selecionados.</p></div>
+      <div class="card reveal"><span class="tag">uroginecologia</span><h3>Incontinência e prolapso</h3><p>Perder urina ao tossir (<span class="term">incontinência</span>) ou órgãos "caindo" pelo enfraquecimento do assoalho pélvico (<span class="term">prolapso</span>) — comuns após partos e na idade.</p></div>
+      <div class="card cool reveal d1"><span class="tag">oncologia</span><h3>Os cânceres da mulher</h3><p>Colo do útero (HPV), <strong>endométrio</strong>, <strong>ovário</strong> (silencioso, perigoso) e <strong>mama</strong>. Boa parte do rastreamento existe justamente para pegá-los cedo.</p></div>
+      <div class="card amber reveal d2"><span class="tag">o sonho adiado</span><h3>Infertilidade</h3><p>Quando o casal tenta e não consegue. Investiga-se os dois lados. Entra a <span class="term">reprodução assistida</span>: indução de ovulação, inseminação, fertilização in vitro (FIV).</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 7. OBSTETRÍCIA: A GRAVIDEZ ================= -->
+<section class="chapter chapter--dark" id="gravidez" data-rail="a gravidez">
+  <div class="wrap">
+    <div class="reveal"><span class="eyebrow">Capítulo 07 — começa a vida</span></div>
+    <h2 class="big reveal d1">A gravidez, contada em semanas</h2>
+    <p class="lead reveal d2">Na obstetrícia ninguém conta em meses — conta em <strong>semanas</strong>. Pegue esse hábito e você já entende metade das conversas.</p>
+
+    <div class="split" style="margin-top:48px">
+      <div class="body-col reveal">
+        <p><strong>Como se descobre?</strong> Pelo <span class="term">beta-hCG</span> — o hormônio da gravidez, dosado no sangue ou no teste de farmácia. É ele que "dá positivo".</p>
+        <p><strong>De quando conta?</strong> A <span class="term">idade gestacional (IG)</span> conta a partir da <span class="term">DUM</span> (data da última menstruação), não da concepção. Por isso a gestação "de 9 meses" tem, na conta médica, ~40 semanas.</p>
+        <p><strong>Quando nasce?</strong> A <span class="term">DPP</span> (data provável do parto) sai de uma continha chamada <strong>Regra de Naegele</strong>: pega a DUM, soma 7 dias e subtrai 3 meses. Atenção: <strong>DPP tem dois sentidos</strong> em obstetrícia — aqui é "data provável do parto"; mais adiante vira uma emergência grave (descolamento de placenta). O contexto diz qual.</p>
+        <div class="callout">
+          <span class="k">os 3 trimestres</span>
+          <strong>1º trimestre</strong> (até ~13 semanas): forma-se tudo; risco de enjoo e de aborto. <strong>2º</strong> (14–27): a "fase boa", aparece a barriga e o sexo no ultrassom. <strong>3º</strong> (28 até o parto): bebê engorda, corpo se prepara. <strong>A termo</strong> = 37 a 41 semanas (a hora certa de nascer).
+        </div>
+      </div>
+      <div class="reveal d2">
+        <div class="card" style="background:rgba(255,255,255,.06)">
+          <h3 style="font-size:1.4rem;margin-bottom:14px">O que ela mede no pré-natal</h3>
+          <div class="tl">
+            <div class="step"><span class="when">batimento do bebê</span><h4>BCF</h4><p style="margin:0;color:rgba(255,246,240,.78);font-size:.92rem">Batimento Cardíaco Fetal, ouvido pelo sonar. Entre 110 e 160 por minuto. O som que faz toda mãe chorar.</p></div>
+            <div class="step"><span class="when">crescimento</span><h4>AU</h4><p style="margin:0;color:rgba(255,246,240,.78);font-size:.92rem">Altura Uterina: mede a barriga com a fita. Em centímetros, bate mais ou menos com as semanas de gravidez.</p></div>
+            <div class="step"><span class="when">segurança da mãe</span><h4>PA + peso</h4><p style="margin:0;color:rgba(255,246,240,.78);font-size:.92rem">Pressão arterial e ganho de peso — vigiam pré-eclâmpsia e diabetes.</p></div>
+            <div class="step"><span class="when">a foto</span><h4>USG</h4><p style="margin:0;color:rgba(255,246,240,.78);font-size:.92rem">Ultrassom. O <strong>morfológico</strong> (1º e 2º trimestres) confere a formação do bebê de cima a baixo.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="statline reveal" style="margin-top:50px">
+      <div class="stat"><b>7+</b><span>consultas mínimas de pré-natal (Brasil, 2024)</span></div>
+      <div class="stat"><b>≤12 sem</b><span>início ideal do pré-natal (captação)</span></div>
+      <div class="stat"><b>40</b><span>semanas, a gestação "redonda"</span></div>
+      <div class="stat"><b>dTpa</b><span>vacina dada na gestação p/ proteger o bebê</span></div>
+    </div>
+    <p class="reveal" style="margin-top:18px;font-size:.92rem;color:rgba(255,246,240,.62)">No pré-natal também entram: <strong>ácido fólico</strong> (previne defeitos no tubo neural do bebê), <strong>ferro</strong>, e um pacote de exames de sangue e sorologias (sífilis, HIV, hepatites, toxoplasmose, tipagem sanguínea).</p>
+  </div>
+</section>
+
+<!-- ================= 8. INTERCORRÊNCIAS ================= -->
+<section class="chapter" id="intercorrencias" data-rail="intercorrências">
+  <div class="wrap">
+    <div class="reveal"><span class="eyebrow">Capítulo 08 — o que tira o sono</span></div>
+    <h2 class="big reveal d1">As intercorrências da gravidez</h2>
+    <p class="lead reveal d2">Quando ela chega tensa do plantão, costuma ser uma destas. Saber os nomes ajuda a entender o peso do dia dela.</p>
+
+    <div class="grid g3" style="margin-top:46px">
+      <div class="card reveal"><span class="tag">pressão alta</span><h3>Pré-eclâmpsia / Eclâmpsia</h3><p>Pressão alta na gravidez com proteína na urina (<span class="term">pré-eclâmpsia</span>). Se evolui para <strong>convulsão</strong>, vira <span class="term">eclâmpsia</span> — emergência grave. É uma das maiores causas de morte materna; por isso a obsessão com a PA.</p></div>
+      <div class="card reveal d1"><span class="tag">açúcar</span><h3>Diabetes Gestacional (DMG)</h3><p>Açúcar alto que surge na gravidez. Controlado, tudo bem; descontrolado, deixa o bebê grande demais e traz riscos no parto. Rastreado com o teste de tolerância à glicose.</p></div>
+      <div class="card reveal d2"><span class="tag">perda</span><h3>Abortamento</h3><p>Perda da gestação antes de 20–22 semanas. Comum no 1º trimestre e quase nunca por "culpa" de algo que a mãe fez. Tema delicado que ela maneja com cuidado humano.</p></div>
+      <div class="card reveal"><span class="tag">emergência</span><h3>Gravidez ectópica</h3><p>O embrião implanta <strong>fora do útero</strong> (quase sempre na tuba). Não evolui e pode <strong>romper e sangrar</strong>. É urgência cirúrgica — coisa de "parar tudo e operar".</p></div>
+      <div class="card reveal d1"><span class="tag">placenta</span><h3>Placenta prévia</h3><p>A placenta cobre a saída do útero (o colo). Causa sangramento e geralmente <strong>obriga cesárea</strong>, porque ela está na frente do bebê.</p></div>
+      <div class="card reveal d2"><span class="tag">o outro "DPP"</span><h3>Descolamento de placenta</h3><p><span class="term">DPP = Descolamento Prematuro de Placenta</span>. A placenta se solta antes da hora — dor e sangramento, risco para mãe e bebê. Emergência clássica do plantão.</p></div>
+      <div class="card reveal"><span class="tag">cedo demais</span><h3>Trabalho de parto prematuro (TPP)</h3><p>Contrações e dilatação <strong>antes de 37 semanas</strong>. A equipe tenta segurar e ganhar tempo, dando remédios para amadurecer o pulmão do bebê.</p></div>
+      <div class="card reveal d1"><span class="tag">"estourou a bolsa"</span><h3>RPMO</h3><p><span class="term">Rotura Prematura de Membranas Ovulares</span>: a bolsa rompe antes do trabalho de parto começar. Acende o alerta para infecção e para o timing do nascimento.</p></div>
+      <div class="card reveal d2"><span class="tag">sangue</span><h3>Incompatibilidade Rh</h3><p>Mãe Rh negativo, bebê Rh positivo: o corpo da mãe pode "atacar" o sangue do bebê. Previne-se com uma injeção (imunoglobulina anti-D). Por isso a tipagem sanguínea no pré-natal.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 9. O PARTO (dramatic dark) ================= -->
+<section class="chapter chapter--dark" id="parto" data-rail="o parto">
+  <div class="wrap">
+    <div class="reveal"><span class="eyebrow">Capítulo 09 — o clímax</span></div>
+    <h2 class="big reveal d1">O parto, minuto a minuto</h2>
+    <p class="lead reveal d2">É para isso que ela treina anos. O trabalho de parto tem <strong>4 períodos</strong> bem definidos — decore esses e impressione.</p>
+
+    <div class="tl reveal" style="margin-top:40px;max-width:760px">
+      <div class="step"><span class="when">1º período · o mais longo</span><h4>Dilatação</h4><p style="margin:0;color:rgba(255,246,240,.82)">As contrações abrem o colo do útero de 0 a <strong>10 cm</strong>. Pode levar horas. É aqui que a equipe acompanha tudo no <span class="term">partograma</span> — um gráfico que marca dilatação x tempo para ver se o parto está progredindo bem.</p></div>
+      <div class="step"><span class="when">2º período</span><h4>Expulsão</h4><p style="margin:0;color:rgba(255,246,240,.82)">Colo totalmente aberto, a mãe faz força e o <strong>bebê nasce</strong>. Pode haver ajuda de <span class="term">fórceps</span> ou <span class="term">vácuo extrator</span> se precisar, e às vezes um pequeno corte (<span class="term">episiotomia</span>).</p></div>
+      <div class="step"><span class="when">3º período</span><h4>Dequitação (secundamento)</h4><p style="margin:0;color:rgba(255,246,240,.82)">Sai a <strong>placenta</strong>. Parece detalhe, mas é crucial: placenta retida ou útero que não contrai = hemorragia.</p></div>
+      <div class="step"><span class="when">4º período · 1ª hora</span><h4>Greenberg</h4><p style="margin:0;color:rgba(255,246,240,.82)">A primeira hora após o parto. Vigilância intensa de sangramento e pressão — é quando mais acontece a temida hemorragia pós-parto.</p></div>
+    </div>
+
+    <div class="grid g3 reveal" style="margin-top:50px">
+      <div class="card"><h3 style="font-size:1.2rem">Parto normal x cesárea</h3><p>O <strong>normal (vaginal)</strong> é o caminho fisiológico, com recuperação mais rápida. A <span class="term">cesárea</span> é a cirurgia — indispensável em muitas situações, mas com mais riscos por ser uma operação. A escolha é clínica, não de gosto.</p></div>
+      <div class="card"><h3 style="font-size:1.2rem">A "raqui" e a peridural</h3><p>A <span class="term">analgesia de parto</span> (peridural) alivia a dor sem tirar a consciência. A <strong>raquianestesia</strong> é a usada na cesárea. São anestesias na coluna — daquelas que a paciente fica acordada vendo o filho nascer.</p></div>
+      <div class="card"><h3 style="font-size:1.2rem">Apgar</h3><p>A <span class="term">nota do recém-nascido</span> ao nascer, de 0 a 10, no 1º e no 5º minuto. Avalia cor, respiração, batimento, tônus e reflexo. "Apgar 9 e 10" = bebê foi muito bem.</p></div>
+    </div>
+
+    <div class="callout reveal" style="margin-top:32px">
+      <span class="k">a notação que parece código</span>
+      Você vai ver coisas como <strong>"G3 P2 A1"</strong>. É a história obstétrica resumida: <span class="term">Gesta</span> (quantas gestações no total), <span class="term">Para</span> (quantos partos) e <span class="term">Aborto</span> (quantas perdas). Então G3P2A1 = grávida pela 3ª vez, teve 2 partos e 1 aborto. Simples assim.
+    </div>
+  </div>
+</section>
+
+<!-- heartbeat divider -->
+<div class="beat" aria-hidden="true">
+  <div class="beat__label">centro obstétrico · 03:47 da manhã</div>
+  <svg viewBox="0 0 1200 110" preserveAspectRatio="none">
+    <path class="ecg" d="M0,55 L120,55 L150,55 L165,18 L185,94 L202,38 L220,55 L420,55 L450,55 L465,18 L485,94 L502,38 L520,55 L720,55 L750,55 L765,18 L785,94 L802,38 L820,55 L1020,55 L1050,55 L1065,18 L1085,94 L1102,38 L1120,55 L1200,55"/>
+  </svg>
+</div>
+
+<!-- ================= 10. EMERGÊNCIAS + PUERPÉRIO ================= -->
+<section class="chapter" id="emergencias" data-rail="emergências">
+  <div class="wrap">
+    <div class="reveal"><span class="eyebrow">Capítulo 10 — adrenalina &amp; recuperação</span></div>
+    <h2 class="big reveal d1">As emergências do parto e o pós (puerpério)</h2>
+    <p class="lead reveal d2">Os instantes que definem se foi um plantão "tranquilo" ou um daqueles que ela vai lembrar pra sempre.</p>
+
+    <div class="grid g2" style="margin-top:46px">
+      <div class="card reveal"><span class="tag">a número 1</span><h3>Hemorragia pós-parto (HPP)</h3><p>Sangramento excessivo depois do nascimento, geralmente porque o útero <strong>não contrai</strong> (atonia uterina). É a <strong>principal causa de morte materna evitável</strong> no mundo. Minutos importam.</p></div>
+      <div class="card reveal d1"><span class="tag">ombro entalado</span><h3>Distocia de ombro</h3><p>A cabeça do bebê sai, mas o <strong>ombro fica preso</strong> no osso da mãe. Exige manobras rápidas e treinadas. Pânico controlado em tempo real.</p></div>
+      <div class="card reveal"><span class="tag">corda na frente</span><h3>Prolapso de cordão</h3><p>O cordão umbilical desce antes do bebê e pode ser comprimido, cortando o oxigênio. Vira <strong>cesárea de emergência</strong> em segundos.</p></div>
+      <div class="card reveal d1"><span class="tag">convulsão</span><h3>Eclâmpsia</h3><p>A pré-eclâmpsia que evolui para convulsão. Trata-se com <strong>sulfato de magnésio</strong> e, muitas vezes, é preciso "tirar o bebê" para salvar a mãe.</p></div>
+    </div>
+
+    <div class="split" style="margin-top:56px">
+      <div class="body-col reveal">
+        <h3 style="font-size:1.7rem;margin-bottom:.4em">Puerpério: os "resguardos"</h3>
+        <p>O <span class="term">puerpério</span> é o período pós-parto em que o corpo volta ao normal — leva cerca de 6 semanas. O útero "encolhe" de volta (<span class="term">involução uterina</span>) e há um sangramento que vai clareando, chamado <span class="term">loquiação</span> (os "lóquios").</p>
+        <p>É uma fase de <strong>vigilância e de afeto</strong>: risco de infecção, de hemorragia tardia e, importante, de <span class="term">depressão pós-parto</span> — que é doença, não fraqueza, e a obstetra fica atenta a ela.</p>
+      </div>
+      <div class="reveal d2">
+        <div class="card amber">
+          <span class="tag">o melhor remédio</span>
+          <h3>Amamentação</h3>
+          <p>O leite materno é o alimento ideal do bebê e protege os dois. A sucção libera <span class="term">ocitocina</span> (que ajuda o útero a contrair e a parar de sangrar) e <span class="term">prolactina</span> (que produz o leite). É fisiologia pura trabalhando a favor.</p>
+          <p>Apoiar a amamentação — orientar pega, posição, lidar com dor — é parte grande do trabalho dela no pós-parto.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 11. GLOSSÁRIO DE SIGLAS ================= -->
+<section class="chapter chapter--dark" id="siglas" data-rail="dicionário de siglas">
+  <div class="wrap">
+    <div class="reveal"><span class="eyebrow">Capítulo 11 — o decodificador</span></div>
+    <h2 class="big reveal d1">O dicionário secreto das siglas</h2>
+    <p class="lead reveal d2">Cole isto na memória e, no próximo desabafo de plantão, você vai acompanhar tudo sem pedir "tradução".</p>
+
+    <div class="siglas reveal" style="margin-top:42px">
+      <div class="sigla"><b>GO</b><span>Ginecologia e Obstetrícia (a especialidade)</span></div>
+      <div class="sigla"><b>PN</b><span>Pré-natal (acompanhamento da grávida)</span></div>
+      <div class="sigla"><b>DUM</b><span>Data da Última Menstruação</span></div>
+      <div class="sigla"><b>IG</b><span>Idade Gestacional (em semanas)</span></div>
+      <div class="sigla"><b>DPP</b><span>Data Provável do Parto — OU — Descolamento Prematuro de Placenta</span></div>
+      <div class="sigla"><b>BCF</b><span>Batimento Cardíaco Fetal</span></div>
+      <div class="sigla"><b>AU</b><span>Altura Uterina</span></div>
+      <div class="sigla"><b>USG</b><span>Ultrassonografia (o ultrassom)</span></div>
+      <div class="sigla"><b>TP</b><span>Trabalho de Parto</span></div>
+      <div class="sigla"><b>TPP</b><span>Trabalho de Parto Prematuro</span></div>
+      <div class="sigla"><b>RPMO</b><span>Rotura Prematura de Membranas Ovulares</span></div>
+      <div class="sigla"><b>RN</b><span>Recém-Nascido</span></div>
+      <div class="sigla"><b>HPP</b><span>Hemorragia Pós-Parto</span></div>
+      <div class="sigla"><b>DHEG</b><span>Doença Hipertensiva Específica da Gestação</span></div>
+      <div class="sigla"><b>DMG</b><span>Diabetes Mellitus Gestacional</span></div>
+      <div class="sigla"><b>SOP</b><span>Síndrome dos Ovários Policísticos</span></div>
+      <div class="sigla"><b>DIP</b><span>Doença Inflamatória Pélvica</span></div>
+      <div class="sigla"><b>SUA</b><span>Sangramento Uterino Anormal</span></div>
+      <div class="sigla"><b>DIU</b><span>Dispositivo Intrauterino</span></div>
+      <div class="sigla"><b>TV</b><span>Toque Vaginal (exame)</span></div>
+      <div class="sigla"><b>G_P_A</b><span>Gesta / Para / Aborto (história obstétrica)</span></div>
+      <div class="sigla"><b>hCG</b><span>Hormônio da gravidez (o "beta")</span></div>
+      <div class="sigla"><b>FIV</b><span>Fertilização In Vitro</span></div>
+      <div class="sigla"><b>HPV</b><span>Papilomavírus Humano (causa o câncer de colo)</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 12. COMO APOIAR (love) ================= -->
+<section class="love" id="apoiar" data-rail="como ser parceiro">
+  <div class="wrap">
+    <div class="reveal"><h2>Agora você fala a língua dela</h2></div>
+    <p class="reveal d1">Não precisa virar médico. Mas saber a diferença entre dilatação e dequitação, ou perguntar "o BCF do bebê estava bom?", muda tudo. Mostra que você entra no mundo dela, não só ouve de longe.</p>
+    <p class="reveal d2">Quando a Isabela chegar arrasada de um plantão, três coisas funcionam melhor que qualquer conselho: <strong>comida quente, silêncio para dormir e a pergunta certa</strong> — "foi parto difícil?" em vez de "por que você está assim?".</p>
+    <p class="reveal d3" style="margin-top:30px"><span class="heart" style="display:inline-block">❤</span></p>
+    <p class="reveal d3" style="font-family:'Space Mono',monospace;font-size:13px;letter-spacing:.1em;opacity:.85;margin-top:6px">feito com carinho para entender quem dedica a vida a trazer outras ao mundo</p>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="grid g2" style="gap:40px">
+      <div>
+        <h4>Uma nota honesta</h4>
+        <p class="src">Esta página é um material <strong>educativo e afetivo</strong>, escrito para um leigo curioso entender o universo da Ginecologia e Obstetrícia. <strong>Não substitui</strong> aula, livro-texto, protocolo institucional nem — muito menos — a opinião de quem realmente estuda e vive isso todos os dias (ela). Medicina tem nuances, exceções e atualizações constantes; aqui está o panorama, não a última palavra.</p>
+      </div>
+      <div>
+        <h4>Fontes das informações atualizadas</h4>
+        <ul class="src" style="list-style:none;padding:0;margin:0">
+          <li>• <strong>Rastreamento por DNA-HPV (25–64 anos, a cada 5 anos):</strong> Diretrizes Brasileiras para o Rastreamento do Câncer de Colo do Útero — Portaria Conjunta SAES/SECTICS nº 13/2025; INCA / Ministério da Saúde (2025).</li>
+          <li>• <strong>Pré-natal mínimo de 7 consultas e captação até 12 semanas:</strong> Rede Alyne — Portaria GM/MS nº 5.350/2024 (que reestrutura a antiga Rede Cegonha).</li>
+          <li>• <strong>Vacina HPV (dose única, 9–14 anos) e demais dados de prevenção:</strong> Ministério da Saúde / INCA.</li>
+          <li>• Conceitos clínicos gerais (anatomia, ciclo, períodos do parto, Apgar, intercorrências): conhecimento médico consolidado de Ginecologia e Obstetrícia.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* progress bar */
+  var prog = document.getElementById('progress');
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    prog.style.width = (max>0 ? (h.scrollTop/max*100) : 0) + '%';
+  }
+  document.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  /* build chapter rail */
+  var secs = Array.prototype.slice.call(document.querySelectorAll('[data-rail]'));
+  var rail = document.getElementById('rail');
+  secs.forEach(function(s){
+    var a = document.createElement('a');
+    a.href = '#'+s.id;
+    var sp = document.createElement('span');
+    sp.textContent = s.getAttribute('data-rail');
+    a.appendChild(sp);
+    a.addEventListener('click', function(e){ e.preventDefault(); s.scrollIntoView({behavior: reduce?'auto':'smooth'}); });
+    a.dataset.id = s.id;
+    rail.appendChild(a);
+  });
+  var dots = Array.prototype.slice.call(rail.children);
+
+  /* reveal + figure draw + active rail via IntersectionObserver */
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, {threshold:0.12, rootMargin:'0px 0px -8% 0px'});
+    document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+    var figIo = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          en.target.classList.add('fig-on');
+          // drive the draw by zeroing the inline offset (inline beats CSS class)
+          en.target.querySelectorAll('.draw-path').forEach(function(p){ p.style.strokeDashoffset = '0'; });
+          figIo.unobserve(en.target);
+        }
+      });
+    }, {threshold:0.25});
+    document.querySelectorAll('#cycleFig,#anatomyFig').forEach(function(el){ figIo.observe(el); });
+
+    var actIo = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          var id = en.target.id;
+          dots.forEach(function(d){ d.classList.toggle('active', d.dataset.id===id); });
+        }
+      });
+    }, {threshold:0.4});
+    secs.forEach(function(s){ actIo.observe(s); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+    document.querySelectorAll('#cycleFig,#anatomyFig').forEach(function(el){ el.classList.add('fig-on'); });
+  }
+
+  /* set draw-path dash lengths so the stroke animation works */
+  function armPaths(scope){
+    scope.querySelectorAll('.draw-path').forEach(function(p){
+      try{
+        var len = p.getTotalLength();
+        p.style.strokeDasharray = len;
+        p.style.strokeDashoffset = reduce ? 0 : len;
+      }catch(e){}
+    });
+  }
+  armPaths(document);
+})();
+</script>
+</body>
+</html>
